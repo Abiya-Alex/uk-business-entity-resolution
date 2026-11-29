@@ -33,10 +33,12 @@ def test_quarantine(database):
         assert conn.execute(text('SELECT count(*) FROM quarantine')).scalar()==1
 
 
-def test_review(database):
+def test_review(database, monkeypatch):
+    monkeypatch.setenv("REVIEW_API_TOKEN", "test-token")
     with database.begin() as conn:
         conn.execute(text("INSERT INTO matches(fsa_id,company_id,name,postcode,score,status,normalized_name) VALUES ('F','C','name','TN91AB',75,'review','name')"))
     with TestClient(api.app) as client:
+        client.headers['Authorization'] = 'Bearer test-token'
         assert len(client.get('/review').json())==1
         assert client.post('/review/F/C',params={'status':'approved'}).status_code==200
         assert client.post('/review/F/C',params={'status':'rejected'}).status_code==404
