@@ -7,6 +7,8 @@ from sqlalchemy import text
 from src.db import engine, init_db
 from src.matching import Record, CandidateIndex, score, decision, postcode_key, name_key
 from src.queue import client, queue_url
+from src.ranking import RankedIndex
+from src.reconcile import process_versioned, lock_query
 
 log = logging.getLogger(__name__)
 
@@ -19,7 +21,9 @@ def process(job_id: str, payload: dict, index: CandidateIndex) -> None:
         try:
             record = Record.model_validate(payload)
         except ValidationError as exc:
-            conn.execute(text('INSERT INTO quarantine(job_id,reason) VALUES (:id,:reason)'), {'id':job_id,'reason':str(exc)})
+            conn.execute(text('INSERT INTO quarantine(job_id,reason) VALUES (:id,:reason)'), {'id':job_id,'reason':json.dumps(exc.errors(include_input=False, include_context=False, include_url=False), default=str)})
+            return
+        if lock_query(conn, record.id) > 0:
             return
         for candidate in index.candidates(record):
             value = score(record,candidate)
@@ -36,6 +40,7 @@ class IndexCache:
         self.revision: int | None = None
         self.index = CandidateIndex([])
         self.builds = 0
+        self.ranked = RankedIndex([])
 
     def get(self) -> CandidateIndex:
         # Check after receiving messages: ingestion commits before publishing.
@@ -49,6 +54,7 @@ class IndexCache:
                 after = int(conn.execute(text('SELECT revision FROM company_revision WHERE id=1')).scalar_one())
                 if revision == after:
                     self.index = CandidateIndex(records)
+                    self.ranked = RankedIndex(records)
                     self.revision = revision
                     self.builds += 1
                     return self.index
@@ -64,9 +70,15 @@ def poll_once(sqs: Any, url: str, cache: IndexCache) -> int:
     for msg in messages:
         try:
             job = json.loads(msg['Body'])
-            process(job['job_id'], job['record'], index)
+            if 'reconciliation_job' in job:
+                assert cache.revision is not None
+                with engine.begin() as conn:
+                    outcome = process_versioned(conn, job['reconciliation_job'], cache.ranked, cache.revision)
+                log.info(json.dumps({'event':'reconciliation_processed','job_id':job['reconciliation_job'],'outcome':outcome}))
+            else:
+                process(job['job_id'], job['record'], index)
+                log.info(json.dumps({'event':'job_processed','job_id':job['job_id']}))
             sqs.delete_message(QueueUrl=url, ReceiptHandle=msg['ReceiptHandle'])
-            log.info(json.dumps({"event":"job_processed","job_id":job["job_id"]}))
             completed += 1
         except Exception:
             log.exception('processing failed; message retained for retry')

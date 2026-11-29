@@ -14,6 +14,7 @@ from src.queue import client, queue_url
 def import_companies(path: str) -> tuple[int, int]:
     accepted = rejected = 0
     with open(path, encoding='utf-8-sig', newline='') as stream, engine.begin() as conn:
+        conn.execute(text('UPDATE company_revision SET revision=revision WHERE id=1'))
         changed = False
         for row in csv.DictReader(stream):
             try:

@@ -1,0 +1,110 @@
+{
+  "signature": {
+    "project": "uk-charity-phase-d",
+    "policy": "fc1c27c8c9cb56535a63e226299a23ff8481758b42c30d61c740d89639ca0296",
+    "queries": 1000,
+    "pool": 2362,
+    "expected_digest": "2470015faa9291ba9d94b95325a179925cdb143cfbb6363ce234eb2ac03f17ca"
+  },
+  "queue_restart": {
+    "before": {
+      "ApproximateNumberOfMessages": "1000",
+      "ApproximateNumberOfMessagesNotVisible": "0",
+      "ApproximateNumberOfMessagesDelayed": "0"
+    },
+    "after": {
+      "ApproximateNumberOfMessages": "0",
+      "ApproximateNumberOfMessagesNotVisible": "0",
+      "ApproximateNumberOfMessagesDelayed": "0"
+    },
+    "after_duplicate_replay": {
+      "ApproximateNumberOfMessages": "2000",
+      "ApproximateNumberOfMessagesNotVisible": "0",
+      "ApproximateNumberOfMessagesDelayed": "0"
+    },
+    "durable_pending_after_restart": 1000
+  },
+  "first_run": {
+    "runs": 1,
+    "run_details": [
+      {
+        "id": 1,
+        "revision": 1,
+        "fingerprint": "fc1c27c8c9cb56535a63e226299a23ff8481758b42c30d61c740d89639ca0296",
+        "status": "complete",
+        "jobs": 1000
+      }
+    ],
+    "companies": 2362,
+    "matches": 1037,
+    "auto_matches": 795,
+    "review_matches": 242,
+    "quarantine": 0,
+    "multiple_auto_queries": 0,
+    "history_snapshots": 1000,
+    "ledger_jobs": {
+      "complete": 1000
+    },
+    "jobs_queue": {
+      "ApproximateNumberOfMessages": "0",
+      "ApproximateNumberOfMessagesNotVisible": "0",
+      "ApproximateNumberOfMessagesDelayed": "0"
+    },
+    "dead": {
+      "ApproximateNumberOfMessages": "0",
+      "ApproximateNumberOfMessagesNotVisible": "0",
+      "ApproximateNumberOfMessagesDelayed": "0"
+    }
+  },
+  "second_run": {
+    "runs": 2,
+    "run_details": [
+      {
+        "id": 1,
+        "revision": 1,
+        "fingerprint": "fc1c27c8c9cb56535a63e226299a23ff8481758b42c30d61c740d89639ca0296",
+        "status": "complete",
+        "jobs": 1000
+      },
+      {
+        "id": 2,
+        "revision": 1,
+        "fingerprint": "fc1c27c8c9cb56535a63e226299a23ff8481758b42c30d61c740d89639ca0296",
+        "status": "complete",
+        "jobs": 1000
+      }
+    ],
+    "companies": 2362,
+    "matches": 1037,
+    "auto_matches": 795,
+    "review_matches": 242,
+    "quarantine": 0,
+    "multiple_auto_queries": 0,
+    "history_snapshots": 2000,
+    "ledger_jobs": {
+      "complete": 2000
+    },
+    "jobs_queue": {
+      "ApproximateNumberOfMessages": "0",
+      "ApproximateNumberOfMessagesNotVisible": "0",
+      "ApproximateNumberOfMessagesDelayed": "0"
+    },
+    "dead": {
+      "ApproximateNumberOfMessages": "0",
+      "ApproximateNumberOfMessagesNotVisible": "0",
+      "ApproximateNumberOfMessagesDelayed": "0"
+    }
+  },
+  "offline_live_exact_parity": true,
+  "identical_rerun_predictions": true,
+  "worker_replicas_running": 2,
+  "http_checks": {
+    "health": 200,
+    "anonymous_review": 401,
+    "incorrect_token": 401,
+    "authorized_review": 200,
+    "invalid_page": 422,
+    "metrics": 200
+  },
+  "limitations": "Local ElasticMQ restart, operator-triggered ledger replay; not an AWS durability or load test. Replica count does not establish equal work distribution."
+}

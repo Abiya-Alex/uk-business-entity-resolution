@@ -1,0 +1,108 @@
+{
+  "algorithm": "ranked-v1",
+  "policy": {
+    "auto": 80,
+    "review": 65,
+    "margin": 3,
+    "min_name": 85
+  },
+  "policy_fingerprint": "fc1c27c8c9cb56535a63e226299a23ff8481758b42c30d61c740d89639ca0296",
+  "code_commit": "d22b29766bdb951ae8d6c7f3b814bb13dcba92d5",
+  "fresh_queries": 1000,
+  "candidate_pool": 2362,
+  "phase_c_overlap_query_or_reference": 0,
+  "candidate_id_overlap_with_phase_c": 38,
+  "fresh_fingerprint": {
+    "charities.csv": "6cac2040b0cc4888c1fa13546c041200bf9e028a7156f64a362fd1263e2321bf",
+    "companies.csv": "6b52e52fe5e682f52b2c08e0b66a2caacb0c6c467b3d1f1ba6458a2d5b6a2251",
+    "truth.csv": "d3214235ca6a87fa8cd91adbee31f7181ebeffc14c81da2f1a3a0ad5e4c89fec"
+  },
+  "config_sha256": "3775ad61424d09a5386347c8608c8f62e75a948385a57fc7d654f044b64e3611",
+  "ranked": {
+    "metrics": {
+      "tp": 795,
+      "fp": 0,
+      "fn": 205,
+      "precision": 1.0,
+      "recall": 0.795,
+      "f1": 0.8857938718662953,
+      "reference_available": 995,
+      "recall_given_retrieval": 0.7989949748743719
+    },
+    "auto_queries": 795,
+    "review_queries": 211,
+    "reference_in_auto_or_review": 960,
+    "blocking_recall_all": 0.993,
+    "candidate_pairs": 34100,
+    "candidate_reduction": 0.985563082133785,
+    "seconds_including_index": 0.8224135999917053
+  },
+  "bootstrap_95pct_query_intervals": {
+    "precision": [
+      1.0,
+      1.0
+    ],
+    "recall": [
+      0.769,
+      0.821
+    ],
+    "f1": [
+      0.8694177501413227,
+      0.9017023613399231
+    ]
+  },
+  "phase_c_baselines_same_fresh_pool": {
+    "65": {
+      "tp": 955,
+      "fp": 76,
+      "fn": 45,
+      "precision": 0.9262851600387972,
+      "recall": 0.955,
+      "f1": 0.9404234367306744,
+      "reference_available": 995,
+      "recall_given_retrieval": 0.9597989949748744
+    },
+    "90": {
+      "tp": 635,
+      "fp": 3,
+      "fn": 365,
+      "precision": 0.9952978056426333,
+      "recall": 0.635,
+      "f1": 0.7753357753357754,
+      "reference_available": 995,
+      "recall_given_retrieval": 0.6381909547738693
+    }
+  },
+  "phase_c_blocking": {
+    "queries": 1000,
+    "pool_size": 2362,
+    "candidate_pairs": 4954,
+    "candidate_reduction": 0.9979026248941575,
+    "blocking_recall_all": 0.993,
+    "blocking_recall_given_retrieval": 0.9979899497487437,
+    "reference_available": 995,
+    "review_pairs_at_default": 393,
+    "index_build_seconds": 0.01489460002630949,
+    "blocking_and_scoring_seconds": 0.15145140001550317
+  },
+  "synthetic_corruption_separate": {
+    "metrics": {
+      "tp": 667,
+      "fp": 0,
+      "fn": 333,
+      "precision": 1.0,
+      "recall": 0.667,
+      "f1": 0.8002399520095981,
+      "reference_available": 995,
+      "recall_given_retrieval": 0.6703517587939698
+    },
+    "auto_queries": 667,
+    "review_queries": 331,
+    "reference_in_auto_or_review": 952,
+    "blocking_recall_all": 0.987,
+    "candidate_pairs": 32386,
+    "candidate_reduction": 0.9862887383573243,
+    "seconds_including_index": 0.6870137000223622
+  },
+  "limitations": "Controlled pool; linked charities only; distractor pools may overlap; one reference per query; thresholds selected on Phase C development only; precision target not guaranteed on holdout. Scores are not probabilities."
+}

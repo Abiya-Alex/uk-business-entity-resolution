@@ -1,6 +1,7 @@
 import os
 from sqlalchemy import create_engine, inspect, text
 from src.matching import name_key
+from src.reconcile import migrate
 
 engine = create_engine(os.getenv('DATABASE_URL','sqlite:///local.db'), pool_pre_ping=True)
 
@@ -27,3 +28,5 @@ def init_db() -> None:
             conn.execute(text('CREATE INDEX IF NOT EXISTS idx_matches_search ON matches(postcode, normalized_name text_pattern_ops)'))
         else:
             conn.execute(text('CREATE INDEX IF NOT EXISTS idx_matches_search ON matches(postcode, normalized_name)'))
+
+        migrate(conn)
