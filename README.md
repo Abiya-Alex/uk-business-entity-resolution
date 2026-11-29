@@ -92,3 +92,7 @@ The local PostgreSQL-backed reconciliation ledger completed 2,000 jobs across tw
 
 See [Phase D results](docs/phase-d-results.md) and [runbook](docs/PHASE_D.md) for methodology, configuration, same-cohort baselines and limitations.
 <!-- phase-d-results:end -->
+
+## Phase E performance and reliability
+
+See [measured local benchmarks](docs/phase-e-results.md) and [runbook](docs/PHASE_E.md). Experiments preserve Phase D predictions and report observed results, not production capacity.

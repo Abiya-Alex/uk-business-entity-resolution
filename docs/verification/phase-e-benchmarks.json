@@ -1,0 +1,603 @@
+{
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.10",
+    "docker": "29.9.3",
+    "baseline": "e6a3b0e2cccef727e6cef379d352c7d3c3e41a08"
+  },
+  "queries": 1000,
+  "candidate_pool": 2362,
+  "prediction_digest": "257acf3902ddddacf9de5482a8050dfd2d9519f85282e155b40ac75dd4e1b587",
+  "development_blocking": [
+    {
+      "blocking": "legacy",
+      "queries": 3000,
+      "candidate_pairs": 33379,
+      "reference_hits": 2963,
+      "blocking_recall": 0.9876666666666667,
+      "correct_auto": 2350,
+      "incorrect_auto": 0,
+      "median_seconds_including_index_and_ranking": 5.638722100004088,
+      "trial_seconds": [
+        6.992726699972991,
+        4.943997299997136,
+        5.638722100004088
+      ]
+    },
+    {
+      "blocking": "expanded",
+      "queries": 3000,
+      "candidate_pairs": 147840,
+      "reference_hits": 2967,
+      "blocking_recall": 0.989,
+      "correct_auto": 2350,
+      "incorrect_auto": 0,
+      "median_seconds_including_index_and_ranking": 21.251209200010635,
+      "trial_seconds": [
+        17.835361399978865,
+        23.895383800030686,
+        21.251209200010635
+      ]
+    }
+  ],
+  "worker_scaling": [
+    {
+      "workers": 1,
+      "jobs": 1000,
+      "seconds_including_worker_start_and_poll": 41.84399999998277,
+      "jobs_per_second": 23.89828888252585,
+      "resources": {
+        "api-1 CPU %": {
+          "median": 68.55,
+          "max": 100.83
+        },
+        "api-1 memory %": {
+          "median": 0.94,
+          "max": 1.51
+        },
+        "db-1 CPU %": {
+          "median": 25.36,
+          "max": 44.03
+        },
+        "db-1 memory %": {
+          "median": 0.54,
+          "max": 0.63
+        },
+        "queue-1 CPU %": {
+          "median": 11.15,
+          "max": 13.62
+        },
+        "queue-1 memory %": {
+          "median": 0.74,
+          "max": 0.77
+        },
+        "worker-1 CPU %": {
+          "median": 60.66,
+          "max": 100.4
+        },
+        "worker-1 memory %": {
+          "median": 0.865,
+          "max": 0.87
+        }
+      }
+    },
+    {
+      "workers": 2,
+      "jobs": 1000,
+      "seconds_including_worker_start_and_poll": 32.60899999999674,
+      "jobs_per_second": 30.666380447118893,
+      "resources": {
+        "api-1 CPU %": {
+          "median": 93.59,
+          "max": 116.26
+        },
+        "api-1 memory %": {
+          "median": 1.25,
+          "max": 1.52
+        },
+        "db-1 CPU %": {
+          "median": 37.0,
+          "max": 66.63
+        },
+        "db-1 memory %": {
+          "median": 0.62,
+          "max": 0.66
+        },
+        "queue-1 CPU %": {
+          "median": 21.48,
+          "max": 22.85
+        },
+        "queue-1 memory %": {
+          "median": 0.76,
+          "max": 0.79
+        },
+        "worker-1 CPU %": {
+          "median": 62.28,
+          "max": 113.53
+        },
+        "worker-1 memory %": {
+          "median": 0.86,
+          "max": 0.87
+        },
+        "worker-2 CPU %": {
+          "median": 65.2,
+          "max": 118.81
+        },
+        "worker-2 memory %": {
+          "median": 0.86,
+          "max": 0.87
+        }
+      }
+    },
+    {
+      "workers": 4,
+      "jobs": 1000,
+      "seconds_including_worker_start_and_poll": 34.14100000000326,
+      "jobs_per_second": 29.290296124891025,
+      "resources": {
+        "api-1 CPU %": {
+          "median": 28.265,
+          "max": 99.08
+        },
+        "api-1 memory %": {
+          "median": 0.9299999999999999,
+          "max": 1.31
+        },
+        "db-1 CPU %": {
+          "median": 13.32,
+          "max": 80.56
+        },
+        "db-1 memory %": {
+          "median": 0.71,
+          "max": 0.71
+        },
+        "queue-1 CPU %": {
+          "median": 1.7149999999999999,
+          "max": 43.5
+        },
+        "queue-1 memory %": {
+          "median": 0.63,
+          "max": 0.74
+        },
+        "worker-1 CPU %": {
+          "median": 2.04,
+          "max": 81.71
+        },
+        "worker-1 memory %": {
+          "median": 0.85,
+          "max": 0.86
+        },
+        "worker-2 CPU %": {
+          "median": 0.0,
+          "max": 91.84
+        },
+        "worker-2 memory %": {
+          "median": 0.85,
+          "max": 0.87
+        },
+        "worker-3 CPU %": {
+          "median": 0.0,
+          "max": 98.58
+        },
+        "worker-3 memory %": {
+          "median": 0.85,
+          "max": 0.86
+        },
+        "worker-4 CPU %": {
+          "median": 0.0,
+          "max": 99.79
+        },
+        "worker-4 memory %": {
+          "median": 0.85,
+          "max": 0.86
+        }
+      }
+    }
+  ],
+  "api_load": [
+    {
+      "users": 1,
+      "stats": {
+        "Request Count": "53",
+        "Failure Count": "0",
+        "Requests/s": "1.9596167598814822",
+        "50%": "11",
+        "95%": "20",
+        "99%": "54"
+      },
+      "resources": {
+        "api-1 CPU %": {
+          "median": 1.25,
+          "max": 1.94
+        },
+        "api-1 memory %": {
+          "median": 0.78,
+          "max": 0.78
+        },
+        "db-1 CPU %": {
+          "median": 0.265,
+          "max": 10.31
+        },
+        "db-1 memory %": {
+          "median": 0.715,
+          "max": 0.76
+        },
+        "queue-1 CPU %": {
+          "median": 0.765,
+          "max": 2.29
+        },
+        "queue-1 memory %": {
+          "median": 0.62,
+          "max": 0.63
+        },
+        "worker-1 CPU %": {
+          "median": 0.0,
+          "max": 1.08
+        },
+        "worker-1 memory %": {
+          "median": 0.85,
+          "max": 0.86
+        },
+        "worker-2 CPU %": {
+          "median": 0.0,
+          "max": 0.3
+        },
+        "worker-2 memory %": {
+          "median": 0.85,
+          "max": 0.85
+        },
+        "worker-3 CPU %": {
+          "median": 0.0,
+          "max": 0.44
+        },
+        "worker-3 memory %": {
+          "median": 0.85,
+          "max": 0.85
+        },
+        "worker-4 CPU %": {
+          "median": 0.0,
+          "max": 0.46
+        },
+        "worker-4 memory %": {
+          "median": 0.85,
+          "max": 0.85
+        }
+      }
+    },
+    {
+      "users": 10,
+      "stats": {
+        "Request Count": "538",
+        "Failure Count": "0",
+        "Requests/s": "18.621876981354237",
+        "50%": "13",
+        "95%": "87",
+        "99%": "170"
+      },
+      "resources": {
+        "api-1 CPU %": {
+          "median": 11.8,
+          "max": 13.21
+        },
+        "api-1 memory %": {
+          "median": 0.79,
+          "max": 0.8
+        },
+        "db-1 CPU %": {
+          "median": 9.56,
+          "max": 18.88
+        },
+        "db-1 memory %": {
+          "median": 0.81,
+          "max": 0.82
+        },
+        "queue-1 CPU %": {
+          "median": 0.81,
+          "max": 1.02
+        },
+        "queue-1 memory %": {
+          "median": 0.61,
+          "max": 0.62
+        },
+        "worker-1 CPU %": {
+          "median": 0.0,
+          "max": 0.25
+        },
+        "worker-1 memory %": {
+          "median": 0.85,
+          "max": 0.85
+        },
+        "worker-2 CPU %": {
+          "median": 0.0,
+          "max": 0.0
+        },
+        "worker-2 memory %": {
+          "median": 0.85,
+          "max": 0.85
+        },
+        "worker-3 CPU %": {
+          "median": 0.0,
+          "max": 0.0
+        },
+        "worker-3 memory %": {
+          "median": 0.85,
+          "max": 0.85
+        },
+        "worker-4 CPU %": {
+          "median": 0.0,
+          "max": 0.0
+        },
+        "worker-4 memory %": {
+          "median": 0.85,
+          "max": 0.85
+        }
+      }
+    },
+    {
+      "users": 25,
+      "stats": {
+        "Request Count": "1341",
+        "Failure Count": "0",
+        "Requests/s": "46.471604652988944",
+        "50%": "13",
+        "95%": "52",
+        "99%": "130"
+      },
+      "resources": {
+        "api-1 CPU %": {
+          "median": 24.915,
+          "max": 35.91
+        },
+        "api-1 memory %": {
+          "median": 0.8,
+          "max": 0.81
+        },
+        "db-1 CPU %": {
+          "median": 6.455,
+          "max": 15.23
+        },
+        "db-1 memory %": {
+          "median": 0.81,
+          "max": 0.86
+        },
+        "queue-1 CPU %": {
+          "median": 0.6950000000000001,
+          "max": 1.23
+        },
+        "queue-1 memory %": {
+          "median": 0.62,
+          "max": 0.62
+        },
+        "worker-1 CPU %": {
+          "median": 0.0,
+          "max": 0.25
+        },
+        "worker-1 memory %": {
+          "median": 0.85,
+          "max": 0.85
+        },
+        "worker-2 CPU %": {
+          "median": 0.0,
+          "max": 0.36
+        },
+        "worker-2 memory %": {
+          "median": 0.85,
+          "max": 0.85
+        },
+        "worker-3 CPU %": {
+          "median": 0.0,
+          "max": 0.33
+        },
+        "worker-3 memory %": {
+          "median": 0.85,
+          "max": 0.85
+        },
+        "worker-4 CPU %": {
+          "median": 0.0,
+          "max": 0.34
+        },
+        "worker-4 memory %": {
+          "median": 0.85,
+          "max": 0.85
+        }
+      }
+    },
+    {
+      "users": 50,
+      "stats": {
+        "Request Count": "2436",
+        "Failure Count": "0",
+        "Requests/s": "86.26417144155955",
+        "50%": "18",
+        "95%": "130",
+        "99%": "240"
+      },
+      "resources": {
+        "api-1 CPU %": {
+          "median": 53.355000000000004,
+          "max": 63.61
+        },
+        "api-1 memory %": {
+          "median": 0.84,
+          "max": 0.85
+        },
+        "db-1 CPU %": {
+          "median": 22.015,
+          "max": 31.48
+        },
+        "db-1 memory %": {
+          "median": 0.8,
+          "max": 0.81
+        },
+        "queue-1 CPU %": {
+          "median": 0.735,
+          "max": 2.0
+        },
+        "queue-1 memory %": {
+          "median": 0.62,
+          "max": 0.62
+        },
+        "worker-1 CPU %": {
+          "median": 0.0,
+          "max": 0.35
+        },
+        "worker-1 memory %": {
+          "median": 0.85,
+          "max": 0.85
+        },
+        "worker-2 CPU %": {
+          "median": 0.0,
+          "max": 0.37
+        },
+        "worker-2 memory %": {
+          "median": 0.85,
+          "max": 0.85
+        },
+        "worker-3 CPU %": {
+          "median": 0.0,
+          "max": 0.57
+        },
+        "worker-3 memory %": {
+          "median": 0.85,
+          "max": 0.85
+        },
+        "worker-4 CPU %": {
+          "median": 0.0,
+          "max": 0.47
+        },
+        "worker-4 memory %": {
+          "median": 0.85,
+          "max": 0.85
+        }
+      }
+    },
+    {
+      "users": 100,
+      "stats": {
+        "Request Count": "3229",
+        "Failure Count": "0",
+        "Requests/s": "112.58810164051131",
+        "50%": "190",
+        "95%": "590",
+        "99%": "800"
+      },
+      "resources": {
+        "api-1 CPU %": {
+          "median": 158.94,
+          "max": 170.63
+        },
+        "api-1 memory %": {
+          "median": 0.9,
+          "max": 0.91
+        },
+        "db-1 CPU %": {
+          "median": 55.64,
+          "max": 84.84
+        },
+        "db-1 memory %": {
+          "median": 0.83,
+          "max": 0.98
+        },
+        "queue-1 CPU %": {
+          "median": 0.6,
+          "max": 2.48
+        },
+        "queue-1 memory %": {
+          "median": 0.62,
+          "max": 0.62
+        },
+        "worker-1 CPU %": {
+          "median": 0.0,
+          "max": 0.0
+        },
+        "worker-1 memory %": {
+          "median": 0.85,
+          "max": 0.85
+        },
+        "worker-2 CPU %": {
+          "median": 0.0,
+          "max": 0.27
+        },
+        "worker-2 memory %": {
+          "median": 0.85,
+          "max": 0.85
+        },
+        "worker-3 CPU %": {
+          "median": 0.0,
+          "max": 0.21
+        },
+        "worker-3 memory %": {
+          "median": 0.85,
+          "max": 0.85
+        },
+        "worker-4 CPU %": {
+          "median": 0.0,
+          "max": 0.23
+        },
+        "worker-4 memory %": {
+          "median": 0.85,
+          "max": 0.85
+        }
+      }
+    }
+  ],
+  "query_plan": {
+    "planning_ms": 0.602,
+    "execution_ms": 0.689,
+    "nodes": [
+      {
+        "node": "Limit",
+        "index": null,
+        "actual_rows": 1,
+        "shared_hit_blocks": 9,
+        "shared_read_blocks": 0
+      },
+      {
+        "node": "Sort",
+        "index": null,
+        "actual_rows": 1,
+        "shared_hit_blocks": 9,
+        "shared_read_blocks": 0
+      },
+      {
+        "node": "Index Scan",
+        "index": "idx_matches_postcode",
+        "actual_rows": 1,
+        "shared_hit_blocks": 3,
+        "shared_read_blocks": 0
+      }
+    ]
+  },
+  "faults": [
+    {
+      "fault": "worker",
+      "pending_before": 1000,
+      "inflight_before": 1,
+      "recovery_seconds_including_poll": 35.95299999997951,
+      "completed_total": 4000,
+      "parity": true
+    },
+    {
+      "fault": "database",
+      "pending_before": 1000,
+      "inflight_before": 1,
+      "recovery_seconds_including_poll": 35.20300000003772,
+      "completed_total": 5000,
+      "parity": true
+    }
+  ],
+  "poison_message": {
+    "dead_letter_messages": 1,
+    "ledger_unchanged": {
+      "complete": 5000
+    },
+    "retry_limit_configured": 3
+  },
+  "limitations": [
+    "One trial per load and worker level; local hardware only; timings include orchestration and polling.",
+    "HTTP load includes ramp-up and rate limiting; failures are reported, not hidden.",
+    "Database interruption is process/container loss, not disk loss. Fault injection observes in-flight messages before issuing the fault, not exact transaction timing.",
+    "DLQ experiment leaves one deliberate poison message in isolated infrastructure.",
+    "CPU and memory percentages are sampled Docker metrics, not host-wide utilization."
+  ]
+}
