@@ -1,0 +1,15 @@
+{
+  "requested_linked": 1000,
+  "retrieved_linked": 995,
+  "unavailable_or_invalid": 5,
+  "distractors": 1367,
+  "candidate_pool": 2362,
+  "candidate_missing_address": 1,
+  "candidate_missing_postcode": 2,
+  "postcode_searches": 200,
+  "network_requests_this_run": 1196,
+  "cache_retrieval_window_utc": [
+    "2026-11-27T21:18:06.098413+00:00",
+    "2026-11-29T07:16:21.066629+00:00"
+  ]
+}

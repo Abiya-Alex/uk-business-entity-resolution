@@ -82,3 +82,13 @@ No nationwide production accuracy is claimed.
 
 See [Evaluation Results](docs/RESULTS.md) for methodology,
 baselines, diagnostics, confidence intervals and limitations.
+
+<!-- phase-d-results:start -->
+## Phase D — ranked matching and durable reconciliation
+
+On 1,000 fresh held-out charity queries, the ranked policy achieved 100.00% precision, 79.50% recall and 88.58% F1 for automatic links; automatic-link coverage was 79.50%. The controlled candidate pool contained 2,362 companies.
+
+The local PostgreSQL-backed reconciliation ledger completed 2,000 jobs across two runs, including queue restart and deliberate duplicate delivery. Two worker replicas were running, current multiple-auto queries were zero, and live predictions exactly matched offline rankings. The result is a local recovery experiment, not an AWS or production availability claim.
+
+See [Phase D results](docs/phase-d-results.md) and [runbook](docs/PHASE_D.md) for methodology, configuration, same-cohort baselines and limitations.
+<!-- phase-d-results:end -->
