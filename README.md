@@ -1,5 +1,7 @@
 # UK Business Entity Resolution Service
 
+**[Interactive matching demo](https://abiya-alex.github.io/uk-business-entity-resolution/demo-site/)** (exported fictional scenarios; no live backend).
+
 An asynchronous Python backend for linking Charity Commission register entries to Companies House records. It combines bounded candidate search, ranked matching, durable PostgreSQL reconciliation and message-driven workers. Candidate links are suggestions, not official identity verification.
 
 **Python 3.12 · FastAPI · PostgreSQL · Docker · Amazon SQS · CloudFormation**
