@@ -1,0 +1,16 @@
+services:
+  queue:
+    image: softwaremill/elasticmq-native:1.6.12
+    volumes: ['./infra/elasticmq.conf:/opt/elasticmq.conf:ro']
+  api:
+    environment:
+      SQS_MODE: local
+      SQS_ENDPOINT: http://queue:9324
+    depends_on:
+      queue: {condition: service_started}
+  worker:
+    environment:
+      SQS_MODE: local
+      SQS_ENDPOINT: http://queue:9324
+    depends_on:
+      queue: {condition: service_started}
