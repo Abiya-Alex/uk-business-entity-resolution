@@ -1,6 +1,6 @@
 **Updated workflow: follow RUN_ALL.md first. The Local stage must pass before Deploy.**
 
-# Phase F — temporary AWS cloud verification
+# AWS verification — temporary AWS cloud verification
 
 ## Budget and scope
 

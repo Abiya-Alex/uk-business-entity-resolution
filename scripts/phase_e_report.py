@@ -29,11 +29,11 @@ def main():
     for row in r['development_blocking']:
         lines.append(f"| {row['blocking']} | {row['candidate_pairs']} | {row['blocking_recall']:.4%} | {row['correct_auto']} | {row['incorrect_auto']} | {row['median_seconds_including_index_and_ranking']:.3f} |")
     lines += ['', 'No production policy or frozen held-out result was changed.', '', '## PostgreSQL plan and resource sampling','', 'See aggregate JSON for sanitized EXPLAIN ANALYZE nodes and sampled per-container CPU/memory percentages.', '', '## Limitations',''] + ['- '+x for x in r['limitations']]
-    lines += ['', 'Reproduction: see [Phase E runbook](PHASE_E.md).','']
-    Path('docs/phase-e-results.md').write_text('\n'.join(lines),encoding='utf-8')
+    lines += ['', 'Reproduction: see [Phase E runbook](performance-runbook.md).','']
+    Path('docs/performance-results.md').write_text('\n'.join(lines),encoding='utf-8')
     readme=Path('README.md'); content=readme.read_text(encoding='utf-8-sig')
     if '## Phase E performance and reliability' not in content:
-        readme.write_text(content.rstrip()+'\n\n## Phase E performance and reliability\n\nSee [measured local benchmarks](docs/phase-e-results.md) and [runbook](docs/PHASE_E.md). Experiments preserve Phase D predictions and report observed results, not production capacity.\n',encoding='utf-8')
+        readme.write_text(content.rstrip()+'\n\n## Phase E performance and reliability\n\nSee [measured local benchmarks](docs/performance-results.md) and [runbook](docs/performance-runbook.md). Experiments preserve Phase D predictions and report observed results, not production capacity.\n',encoding='utf-8')
 
 
 if __name__=='__main__':

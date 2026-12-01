@@ -1,4 +1,4 @@
-# Phase C data workflow
+# Record matching evaluation — data workflow
 
 Keep the downloaded charity TSV, company API cache, canonical CSVs, truth labels and error examples outside Git. Use `CH_API_KEY` in the process environment; never include it in a command, file, Docker configuration or output. Use only one downloader at a time. The client caches successful minimal responses and 404 results in SQLite, limits requests to roughly 80/minute, backs off on 429 and transient errors, and resumes from cache. A cached 404 is a retrieval failure for that snapshot, not evidence of a nonexistent business. Use a new cache for a future refresh.
 

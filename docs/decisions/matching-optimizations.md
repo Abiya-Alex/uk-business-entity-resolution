@@ -1,4 +1,4 @@
-# Phase B engineering decisions
+# Matching optimizations decisions
 
 ## Candidate freshness
 

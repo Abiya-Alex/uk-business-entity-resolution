@@ -1,8 +1,8 @@
-# Phase D: ranked matching and durable reconciliation
+# Ranked matching and durable reconciliation
 
 ## Scope and decisions
 
-- Keep the Phase C matching module, scripts, results and Git history unchanged. The legacy `src.ingest` path remains backward compatible; use the versioned reconciliation CLI for the new ranked policy.
+- The original pair-scoring implementation and its evaluation are retained for comparison. The legacy `src.ingest` path remains backward compatible; use the versioned reconciliation CLI for the new ranked policy.
 - Rank candidates deterministically, retaining at most one automatic link. Require an adequate name score, corroborating address/postcode, and a margin over the runner-up. Missing comparable address or postcode fields redistribute weight; missing both prevents an automatic name-only decision. Heuristic scores are not probabilities.
 - Extend blocking with rare complete name tokens, while keeping the 200-candidate scoring cap. The cap can omit true links; the fresh and corrupted evaluation measures that trade-off. Posting-list lookup itself is not bounded by the scoring cap.
 - Use immutable policy fingerprints, a complete candidate snapshot revision, monotonically increasing run IDs, durable per-job payloads and a per-query database lock. New complete runs archive and replace previous predictions, even if no candidate survives. Stale runs are skipped. Approved/rejected human decisions cause a `manual_conflict` status rather than being silently overwritten. Reconcile all queries affected by a candidate snapshot change; queries omitted from a new run keep their previous predictions.

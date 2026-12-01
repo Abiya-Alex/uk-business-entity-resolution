@@ -1,4 +1,4 @@
-# Phase D — ranked matching and durable reconciliation
+# Ranked reconciliation — ranked matching and durable reconciliation
 
 - Implementation commit: `d22b29766bdb951ae8d6c7f3b814bb13dcba92d5`
 - Environment: Windows-11-10.0.26200-SP0; Python 3.12.10
@@ -44,4 +44,4 @@ Controlled pool; linked charities only; distractor pools may overlap; one refere
 Local ElasticMQ restart, operator-triggered ledger replay; not an AWS durability or load test. Replica count does not establish equal work distribution.
 The ranked policy trades automatic-link coverage for conservative decisions. The precision target is a development objective, not a guarantee. The fresh sample is drawn from the same charity snapshot; temporal and nationwide generalization are not established. The candidate pool is reference-seeded. Review candidates were not manually adjudicated. The shared local review token is not production identity management. The recovery workflow requires explicit replay; PostgreSQL itself was not subjected to disk or volume loss. Legacy ingestion is retained for Phase C compatibility and does not provide the ranked single-auto invariant. No paid or AWS deployment claims.
 
-See [Phase D runbook](PHASE_D.md) and `docs/verification/phase-d-*.json` for aggregate evidence.
+See [Phase D runbook](matching-and-reconciliation.md) and `docs/verification/phase-d-*.json` for aggregate evidence.

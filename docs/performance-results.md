@@ -1,4 +1,4 @@
-# Phase E - local performance and reliability
+# Performance and reliability — local performance and reliability
 
 Baseline: `e6a3b0e2cccef727e6cef379d352c7d3c3e41a08`; 1000 queries, 2362 companies.
 
@@ -48,4 +48,4 @@ See aggregate JSON for sanitized EXPLAIN ANALYZE nodes and sampled per-container
 - DLQ experiment leaves one deliberate poison message in isolated infrastructure.
 - CPU and memory percentages are sampled Docker metrics, not host-wide utilization.
 
-Reproduction: see [Phase E runbook](PHASE_E.md).
+Reproduction: see [Performance and reliability runbook](performance-runbook.md).

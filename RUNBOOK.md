@@ -9,6 +9,6 @@
 
 ## Current reconciliation and cloud operations
 
-The original local runbook above covers the baseline workflow. For the durable ranked path, follow [reconciliation instructions](docs/PHASE_D.md) and inspect the job ledger before replaying pending jobs. Do not purge queues or reset a database containing evidence. Review requires the configured bearer token; never expose it in logs or screenshots.
+The original local runbook above covers the baseline workflow. For the durable ranked path, follow [reconciliation instructions](docs/matching-and-reconciliation.md) and inspect the job ledger before replaying pending jobs. Do not purge queues or reset a database containing evidence. Review requires the configured bearer token; never expose it in logs or screenshots.
 
-For isolated local benchmarks follow [benchmarking instructions](docs/PHASE_E.md). Do not run benchmarks against another project or valuable database. For the temporary AWS overlay use [the deployment instructions](infra/phase-f/START_HERE.md); the verified smoke test has already completed, so no redeployment is required. Check billing separately after usage settles. Never commit private journals or diagnostics.
+For isolated local benchmarks follow [benchmarking instructions](docs/performance-runbook.md). Do not run benchmarks against another project or valuable database. For the temporary AWS overlay use [the deployment instructions](infra/phase-f/START_HERE.md); the verified smoke test has already completed, so no redeployment is required. Check billing separately after usage settles. Never commit private journals or diagnostics.
