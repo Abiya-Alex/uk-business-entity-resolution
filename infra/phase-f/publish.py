@@ -23,9 +23,9 @@ def main():
     # Explicit allowlist, no account details, stack identifiers, logs or secrets.
     keys=['region','instance_type','source_commit','cloud_provider','queue_service','deployment_method','cleanup_verified','elapsed_seconds','synthetic_queries','synthetic_companies','duplicate_publish_attempted','completed_jobs','auto_matches','review_matches','multiple_auto_queries','history_snapshots','offline_live_exact_parity','dead_letter_visible','poison_ledger_unchanged','http_checks','limitations','billing_final_verified']
     evidence.write_text(json.dumps({k:result[k] for k in keys},indent=2)+'\n')
-    doc=repo/'docs'/'phase-f-results.md'
+    doc=repo/'docs'/'cloud-verification.md'
     doc.write_text('# Phase F: temporary AWS cloud verification\n\n'+f"- Stockholm, `{result['instance_type']}`, CloudFormation + SSM, real Amazon SQS.\n- {result['completed_jobs']} synthetic reconciliation jobs completed; duplicate publication attempted; offline/live parity verified.\n- One poison message reached DLQ; business state unchanged.\n- HTTP checks: `{json.dumps(result['http_checks'])}`.\n- Stack deletion and selected resource checks passed. Final billing is separate and can lag.\n\n"+result['limitations']+'\n\nReproduce using `infra/phase-f/START_HERE.md`. The deployment is ephemeral; no public application endpoint or production SLA is claimed.\n')
-    git('add','--','infra/phase-f','docs/verification/phase-f-cloud.json','docs/phase-f-results.md')
+    git('add','--','infra/phase-f','docs/verification/phase-f-cloud.json','docs/cloud-verification.md')
     git('diff','--cached','--check')
     print('Prepared branch feat/phase-f-aws; files staged. Run project quality checks, inspect diff, commit and push explicitly.')
 

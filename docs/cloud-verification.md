@@ -1,4 +1,4 @@
-# Phase F: temporary AWS cloud verification
+# AWS verification — temporary AWS cloud verification
 
 - Stockholm, `c7i-flex.large`, CloudFormation + SSM, real Amazon SQS.
 - 3 synthetic reconciliation jobs completed; duplicate publication attempted; offline/live parity verified.

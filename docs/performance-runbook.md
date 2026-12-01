@@ -1,6 +1,6 @@
-# Phase E runbook
+# Performance and reliability runbook
 
-The runner requires the verified `phase-d-complete` baseline, Python virtual environment, Docker Desktop and the local Phase C/D data. It does not require a Companies House key. It starts an isolated Compose project `uk-charity-phase-e-<attempt>` with API bound to loopback port 18000 by default. Phase D is not stopped. The separate database is retained and containers are stopped after the experiment. Never delete Phase C or D volumes.
+The runner requires the verified `phase-d-complete` baseline, Python virtual environment, Docker Desktop and the local evaluation datasets. It does not require a Companies House key. It starts an isolated Compose project `uk-charity-phase-e-<attempt>` with API bound to loopback port 18000 by default. The existing reconciliation environment is left running. The separate database is retained and containers are stopped after the experiment. Never delete Phase C or D volumes.
 
 Run the supplied PowerShell installer with `-Push`. Stages are Apply, Benchmark and Finalize. If the benchmark fails, inspect the exact error and the private `phase-e/<attempt>/partial.json`; a new attempt uses a new project and volume. Completed reports are reused. Failed experiments are not resumed mid-run, to avoid conflating measurements. No thresholds are tuned. Private inputs and Locust CSV files remain outside the repository.
 

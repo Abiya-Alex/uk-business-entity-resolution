@@ -1,8 +1,8 @@
-# UK Business Entity Resolution Service
+# Business Entity Resolution Service
 
 **[Interactive matching demo](https://abiya-alex.github.io/uk-business-entity-resolution/demo-site/)** (exported fictional scenarios; no live backend).
 
-An asynchronous Python backend for linking Charity Commission register entries to Companies House records. It combines bounded candidate search, ranked matching, durable PostgreSQL reconciliation and message-driven workers. Candidate links are suggestions, not official identity verification.
+Names and addresses are rarely written the same way in two databases. This service finds likely links between organisation records, leaves uncertain cases for review and keeps a history of matching decisions. The evaluation uses UK charity and company records as a practical example. Suggested links are not official identity verification.
 
 **Python 3.12 · FastAPI · PostgreSQL · Docker · Amazon SQS · CloudFormation**
 
@@ -52,7 +52,7 @@ The real-data study profiled 397,443 charity register records, selected 5,000 li
 | Tuned pair scoring | 2,000 | 91.55% | 94.30% | 92.91% |
 | Conservative ranked automatic links | 1,000 fresh queries | 100% observed | 79.50% | 88.58% |
 
-The first experiment reduced comparisons from 16,330,000 to 22,195. The second observed 795 correct automatic links and no incorrect automatic links; it trades recall for conservative decisions. The cohorts differ, so the rows are not a direct head-to-head comparison. See [evaluation methodology](docs/RESULTS.md) and [ranked policy results](docs/phase-d-results.md).
+The first experiment reduced comparisons from 16,330,000 to 22,195. The second observed 795 correct automatic links and no incorrect automatic links; it trades recall for conservative decisions. The cohorts differ, so the rows are not a direct head-to-head comparison. See [evaluation methodology](docs/evaluation.md) and [ranked policy results](docs/reconciliation-results.md).
 
 ## Performance and reliability
 
@@ -60,7 +60,7 @@ The first experiment reduced comparisons from 16,330,000 to 22,195. The second o
 
 50 application tests passed with 93.21% statement coverage. Across five short paced local load scenarios, 7,597 HTTP requests recorded no failures; the 100-user scenario reached 112.59 requests/s with p95 latency of 590 ms. Two workers achieved 30.67 jobs/s versus 23.90 with one in a single trial. Local worker and database interruption experiments recovered through explicit ledger replay; no disk-loss or autonomous disaster-recovery guarantee is claimed.
 
-See [performance measurements](docs/phase-e-results.md) and [benchmarking guide](docs/PHASE_E.md).
+See [performance measurements](docs/performance-results.md) and [benchmarking guide](docs/performance-runbook.md).
 
 ## AWS verification
 
@@ -76,7 +76,7 @@ flowchart LR
 
 A temporary Stockholm EC2 deployment completed all three synthetic reconciliation jobs, produced two automatic matches, matched offline predictions exactly, isolated a poison message and passed five HTTP acceptance checks. The deployment used CloudFormation and Systems Manager with no public inbound ports. Stack, instance, volume and queue cleanup was verified. Final billing reconciliation was pending at measurement time. No permanent public endpoint or cloud load benchmark is claimed.
 
-[Cloud verification report](docs/phase-f-results.md) · [Reproduction and cleanup instructions](infra/phase-f/START_HERE.md)
+[Cloud verification report](docs/cloud-verification.md) · [Reproduction and cleanup instructions](infra/phase-f/START_HERE.md)
 
 ## Development checks
 
@@ -89,6 +89,6 @@ python -m pytest --cov=src --cov-report=term --cov-fail-under=85
 
 ## Documentation
 
-[Documentation index](docs/index.md) · [Data sources](docs/DATA_GUIDE.md) · [Operational runbook](RUNBOOK.md) · [Limitations](docs/limitations.md) · [Changelog](CHANGELOG.md)
+[Documentation index](docs/index.md) · [Data sources](docs/data-guide.md) · [Operational runbook](RUNBOOK.md) · [Limitations](docs/limitations.md) · [Changelog](CHANGELOG.md)
 
 Development attribution: the project began with a generated implementation baseline and was developed with AI assistance. Subsequent experiments, verification and engineering decisions are recorded in the repository history. Raw data, credentials and reference-label files are not included.

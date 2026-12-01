@@ -8,4 +8,4 @@ FastAPI exposes search, review, health and metrics. Review uses a shared bearer 
 
 The cloud overlay uses one disposable EC2 instance running application containers and PostgreSQL, real SQS and a dead-letter queue. CloudFormation provisions resources and Systems Manager runs the smoke test. It is a temporary single-instance experiment, not a highly available cloud architecture.
 
-Further detail: [database decision](decisions/001-postgres.md), [queue decision](decisions/002-queue.md), [matching decision](decisions/003-matching.md), [ranked reconciliation](PHASE_D.md), [cloud evidence](phase-f-results.md).
+Further detail: [database decision](decisions/001-postgres.md), [queue decision](decisions/002-queue.md), [matching decision](decisions/003-matching.md), [ranked reconciliation](matching-and-reconciliation.md), [cloud evidence](cloud-verification.md).

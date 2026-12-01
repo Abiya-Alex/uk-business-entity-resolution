@@ -1,4 +1,4 @@
-# Phase C — controlled charity/company linkage evaluation
+# Real-world record matching evaluation
 
 - Code commit: `92b909cb781bedaf23d08698253b898c8b9504b7`
 - Report UTC: 2026-11-28T19:44:03.319963+00:00
