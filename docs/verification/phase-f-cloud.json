@@ -1,0 +1,30 @@
+{
+  "region": "eu-north-1",
+  "instance_type": "c7i-flex.large",
+  "source_commit": "cb8fb9af6ce621d230724804e9e764a032f4e1fb",
+  "cloud_provider": "AWS",
+  "queue_service": "Amazon SQS",
+  "deployment_method": "CloudFormation and SSM",
+  "cleanup_verified": true,
+  "elapsed_seconds": 609.72,
+  "synthetic_queries": 3,
+  "synthetic_companies": 3,
+  "duplicate_publish_attempted": true,
+  "completed_jobs": 3,
+  "auto_matches": 2,
+  "review_matches": 0,
+  "multiple_auto_queries": 0,
+  "history_snapshots": 3,
+  "offline_live_exact_parity": true,
+  "dead_letter_visible": 1,
+  "poison_ledger_unchanged": true,
+  "http_checks": {
+    "health": 200,
+    "anonymous_review": 401,
+    "authorized_review": 200,
+    "invalid_page": 422,
+    "metrics": 200
+  },
+  "limitations": "Three bundled synthetic queries; approximate SQS queue counters; no cloud load or production availability claims.",
+  "billing_final_verified": false
+}
