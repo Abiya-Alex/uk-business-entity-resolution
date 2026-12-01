@@ -1,98 +1,92 @@
 # UK Business Entity Resolution Service
 
-A local backend engineering portfolio project linking Charity Commission register entries to Companies House company records. It retains the original fictional food-premises fixtures for regression testing. Candidate links are suggestions, not official identity verification.
+An asynchronous Python backend for linking Charity Commission register entries to Companies House records. It combines bounded candidate search, ranked matching, durable PostgreSQL reconciliation and message-driven workers. Candidate links are suggestions, not official identity verification.
+
+**Python 3.12 · FastAPI · PostgreSQL · Docker · Amazon SQS · CloudFormation**
+
+| Candidate comparisons avoided | Held-out F1 | Application coverage | Local HTTP requests |
+|---:|---:|---:|---:|
+| 99.86% | 92.91% | 93.21% | 7,597 (0 recorded failures) |
+
+These measurements describe distinct controlled experiments; they are not production service guarantees.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
- CH[Companies House API] --> I[Canonical company ingestion]
- CC[Charity Commission TSV] --> Q[ElasticMQ queue]
- I --> DB[(PostgreSQL)]
- Q --> W[Matching worker]
- W --> DB
- Q --> DLQ[Dead-letter queue]
- DB --> API[FastAPI search and review]
- API --> P[Prometheus]
- P --> G[Grafana]
+  CH[Companies House] --> ING[Normalize and ingest]
+  CC[Charity register] --> ING
+  ING --> DB[(PostgreSQL: records, ledger, history)]
+  ING --> Q[Jobs queue]
+  Q --> W[Reconciliation workers]
+  DB --> W
+  W --> DB
+  Q --> DLQ[Dead-letter queue]
+  DB --> API[FastAPI search and review]
+  API --> P[Prometheus]
+  P --> G[Grafana]
 ```
+
+The local stack uses ElasticMQ. The temporary AWS environment used real SQS, EC2 and Systems Manager. See [architecture and engineering decisions](docs/architecture.md).
 
 ## Quick start
 
-Python 3.12, Git and Docker Compose. Local-only credentials; never expose the services publicly.
+Requires Docker Compose, Git and Python 3.12. Use a fresh local environment for the fictional demonstration fixtures; do not run ingestion against a valuable existing database. Keep ports and credentials local.
 
-```powershell
+```sh
 docker compose up --build -d
+docker compose ps
 docker compose exec api python -m src.ingest data/companies_demo.csv data/fsa_demo.csv
-python -m ruff check .
-python -m mypy src
-python -m pytest --cov=src --cov-report=term-missing --cov-fail-under=85
 ```
 
-API: http://localhost:8000/docs; Grafana: http://localhost:3001; Prometheus: http://localhost:9090. See RUNBOOK.md. Do not delete database volumes. See docs/DATA_GUIDE.md for real-data workflows and docs/problem.md for scope.
+Open [API documentation](http://localhost:8000/docs), [Grafana](http://localhost:3001) or [Prometheus](http://localhost:9090). The legacy ingestion command demonstrates the original path; the versioned reconciliation workflow is documented separately. Review endpoints require the configured bearer token. See the [runbook](RUNBOOK.md) and [demo guide](docs/demo.md). Stop with `docker compose down`; do not add `-v` unless you intend to destroy the database.
 
-## Verified Phase A/B results
+## Evaluation
 
-- 24 passing tests and 90.32% statement coverage at Phase B completion; Windows and Linux Python 3.12 CI.
-- Synthetic 5,000-company, 20-query workload: 100,000 to 4,000 candidate comparisons (96% reduction), 4,904.782 ms to 127.459 ms, all 20 known candidates retained.
-- SQLite cache benchmark: 10 builds to 1 over 10 unchanged polls.
-- Synthetic PostgreSQL 50,000-row query: 24.421 ms to 0.087 ms, with changed substring-to-prefix semantics.
-- Both expected fictional matches recovered and an unknown business returned no match.
+The real-data study profiled 397,443 charity register records, selected 5,000 linked queries and retrieved a controlled pool of 8,165 company candidates. Official company identifiers serve as reference labels, not inputs to the matcher.
 
-These are single-run measurements under specific synthetic workloads, not production latency or real-world accuracy. See docs/verification and docs/decisions/phase-b-engineering.md. Phase C results are reported separately in docs/RESULTS.md after verification.
+| Policy | Held-out queries | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|
+| Tuned pair scoring | 2,000 | 91.55% | 94.30% | 92.91% |
+| Conservative ranked automatic links | 1,000 fresh queries | 100% observed | 79.50% | 88.58% |
 
-## Evaluation and limitations
+The first experiment reduced comparisons from 16,330,000 to 22,195. The second observed 795 correct automatic links and no incorrect automatic links; it trades recall for conservative decisions. The cohorts differ, so the rows are not a direct head-to-head comparison. See [evaluation methodology](docs/RESULTS.md) and [ranked policy results](docs/phase-d-results.md).
 
-Official company numbers provide reference labels; the query matcher does not see them. The corpus includes companies fetched using those labels plus same-postcode distractors, so evaluation is conditional on a controlled pool, not independent nationwide search. Incorporated charities may be cleaner than other records. Contact addresses may differ from registered offices, and different company numbers are not proof of unrelated entities. The candidate cap can omit real matches. The tuned evaluation threshold is offline unless separately deployed and tested. Scores are not calibrated probabilities. The legacy `fsa_id` field is retained as a query ID for backwards compatibility.
+## Performance and reliability
 
-ElasticMQ is a local SQS-compatible emulator, not AWS. Review endpoints are unauthenticated and local-only; queue durability and snapshot reconciliation remain future work. The 85% coverage gate measures application `src`, not the separate data preparation/evaluation scripts; those scripts have focused tests. No production or cloud deployment claims.
+![Measured local worker throughput and API load](docs/assets/performance.svg)
 
-Sources: Charity Commission for England and Wales public register and Companies House Public Data API. See docs/DATA_GUIDE.md for source URLs, attribution and privacy precautions. Raw data, API keys and truth files remain private. This project began from a generated implementation baseline; subsequent testing, benchmarking and engineering decisions are documented in the Git history.
+50 application tests passed with 93.21% statement coverage. Across five short paced local load scenarios, 7,597 HTTP requests recorded no failures; the 100-user scenario reached 112.59 requests/s with p95 latency of 590 ms. Two workers achieved 30.67 jobs/s versus 23.90 with one in a single trial. Local worker and database interruption experiments recovered through explicit ledger replay; no disk-loss or autonomous disaster-recovery guarantee is claimed.
 
-## Real-world evaluation
+See [performance measurements](docs/phase-e-results.md) and [benchmarking guide](docs/PHASE_E.md).
 
-The service was evaluated using official Charity Commission
-and Companies House records, with company registration
-numbers reserved as reference labels.
+## AWS verification
 
-| Metric | Result |
-|---|---:|
-| Charity register records profiled | 397,443 |
-| Charity queries | 5,000 |
-| Company candidates | 8,165 |
-| Held-out queries | 2,000 |
-| Precision | 91.55% |
-| Recall | 94.30% |
-| F1 score | 92.91% |
-| Blocking recall | 99.00% |
-| Candidate reduction | 99.86% |
-| Synthetic corruption F1 | 88.08% |
+```mermaid
+flowchart LR
+  CLI[Local deployment controller] --> CF[CloudFormation]
+  CLI --> SSM[Systems Manager]
+  CF --> EC2[Temporary EC2: API, PostgreSQL, worker]
+  SSM --> EC2
+  EC2 --> SQS[Amazon SQS]
+  SQS --> DLQ[Dead-letter queue]
+```
 
-Candidate blocking reduced 16,330,000 exhaustive
-comparisons to 22,195 while preserving reference-link recall.
+A temporary Stockholm EC2 deployment completed all three synthetic reconciliation jobs, produced two automatic matches, matched offline predictions exactly, isolated a poison message and passed five HTTP acceptance checks. The deployment used CloudFormation and Systems Manager with no public inbound ports. Stack, instance, volume and queue cleanup was verified. Final billing reconciliation was pending at measurement time. No permanent public endpoint or cloud load benchmark is claimed.
 
-The local asynchronous pipeline processed all 5,000 queries
-with zero quarantined records and no remaining dead-letter messages.
+[Cloud verification report](docs/phase-f-results.md) · [Reproduction and cleanup instructions](infra/phase-f/START_HERE.md)
 
-Automated feature-level diagnostics analysed all 194 error entries.
+## Development checks
 
-Results describe a controlled candidate-pool experiment.
-The tuned threshold was evaluated offline.
-No nationwide production accuracy is claimed.
+```sh
+python -m pip install -r requirements-dev.txt
+python -m ruff check .
+python -m mypy src
+python -m pytest --cov=src --cov-report=term --cov-fail-under=85
+```
 
-See [Evaluation Results](docs/RESULTS.md) for methodology,
-baselines, diagnostics, confidence intervals and limitations.
+## Documentation
 
-<!-- phase-d-results:start -->
-## Phase D — ranked matching and durable reconciliation
+[Documentation index](docs/index.md) · [Data sources](docs/DATA_GUIDE.md) · [Operational runbook](RUNBOOK.md) · [Limitations](docs/limitations.md) · [Changelog](CHANGELOG.md)
 
-On 1,000 fresh held-out charity queries, the ranked policy achieved 100.00% precision, 79.50% recall and 88.58% F1 for automatic links; automatic-link coverage was 79.50%. The controlled candidate pool contained 2,362 companies.
-
-The local PostgreSQL-backed reconciliation ledger completed 2,000 jobs across two runs, including queue restart and deliberate duplicate delivery. Two worker replicas were running, current multiple-auto queries were zero, and live predictions exactly matched offline rankings. The result is a local recovery experiment, not an AWS or production availability claim.
-
-See [Phase D results](docs/phase-d-results.md) and [runbook](docs/PHASE_D.md) for methodology, configuration, same-cohort baselines and limitations.
-<!-- phase-d-results:end -->
-
-## Phase E performance and reliability
-
-See [measured local benchmarks](docs/phase-e-results.md) and [runbook](docs/PHASE_E.md). Experiments preserve Phase D predictions and report observed results, not production capacity.
+Development attribution: the project began with a generated implementation baseline and was developed with AI assistance. Subsequent experiments, verification and engineering decisions are recorded in the repository history. Raw data, credentials and reference-label files are not included.
